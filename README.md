@@ -22,23 +22,50 @@ Mobile and frontend projects fail in predictable ways:
 
 ShipGuard turns those delivery risks into explicit skills that an agent can follow before, during, and after code changes.
 
-## Skills
+## Quick Start
 
-Core:
+New here? Start with the Core Pack.
+
+Copy these skills into your agent's local skills directory:
 
 - [startup-router](skills/core/startup-router/SKILL.md)
-- [local-plan-writer](skills/core/local-plan-writer/SKILL.md)
-- [handoff](skills/core/handoff/SKILL.md)
-
-Delivery:
-
 - [risk-preflight](skills/delivery/risk-preflight/SKILL.md)
-- [diagnose-loop](skills/delivery/diagnose-loop/SKILL.md)
-- [architecture-zoom-out](skills/delivery/architecture-zoom-out/SKILL.md)
 - [code-change-guardrails](skills/delivery/code-change-guardrails/SKILL.md)
 - [verification-loop](skills/delivery/verification-loop/SKILL.md)
+- [handoff](skills/core/handoff/SKILL.md)
 
-Specialized:
+Then ask your agent:
+
+```text
+Use ShipGuard startup-router to classify this task before changing code.
+```
+
+For setup details, see:
+
+- [Quick Start](docs/quick-start.md)
+- [Skill Index](docs/skill-index.md)
+- [Use With Codex](docs/use-with-codex.md)
+
+## Skills
+
+Core Pack:
+
+- [startup-router](skills/core/startup-router/SKILL.md)
+- [risk-preflight](skills/delivery/risk-preflight/SKILL.md)
+- [code-change-guardrails](skills/delivery/code-change-guardrails/SKILL.md)
+- [verification-loop](skills/delivery/verification-loop/SKILL.md)
+- [handoff](skills/core/handoff/SKILL.md)
+
+Other core skills:
+
+- [local-plan-writer](skills/core/local-plan-writer/SKILL.md)
+
+Delivery skills:
+
+- [diagnose-loop](skills/delivery/diagnose-loop/SKILL.md)
+- [architecture-zoom-out](skills/delivery/architecture-zoom-out/SKILL.md)
+
+Specialized skills:
 
 - [i18n-baseline-rollout](skills/specialized/i18n-baseline-rollout/SKILL.md)
 - [figma-ui-delivery](skills/specialized/figma-ui-delivery/SKILL.md)
@@ -47,14 +74,13 @@ Specialized:
 
 Copy only the skills you need into your agent's local skills directory, then adapt them to your project's rules, commands, risk areas, and documentation paths.
 
-Start with:
+For most mobile and frontend coding tasks, start with the Core Pack:
 
 1. `startup-router` to classify the task.
 2. `risk-preflight` when the task touches a risky user flow.
-3. `diagnose-loop` before changing unclear bugs.
-4. `code-change-guardrails` before implementation.
-5. `verification-loop` before claiming the fix is done.
-6. `handoff` when another agent or engineer may continue the work.
+3. `code-change-guardrails` before implementation.
+4. `verification-loop` before claiming the fix is done.
+5. `handoff` when another agent or engineer may continue the work.
 
 For project-specific adaptation, read [How to Adapt ShipGuard to Your Project](docs/how-to-adapt-to-your-project.md).
 
