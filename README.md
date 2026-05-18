@@ -1,5 +1,7 @@
 # ShipGuard
 
+[中文说明](README.zh-CN.md)
+
 Mobile & Frontend Agent Skills for AI-assisted app delivery.
 
 ShipGuard is a practical set of small, composable agent skills for mobile and frontend engineers shipping real apps with AI coding agents. It focuses on the parts that often break real delivery: unclear scope, risky user flows, weak diagnosis, UI drift, i18n mistakes, unverified fixes, and poor handoff.
