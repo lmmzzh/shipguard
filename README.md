@@ -1,0 +1,89 @@
+# ShipGuard
+
+Mobile & Frontend Agent Skills for AI-assisted app delivery.
+
+ShipGuard is a practical set of small, composable agent skills for mobile and frontend engineers shipping real apps with AI coding agents. It focuses on the parts that often break real delivery: unclear scope, risky user flows, weak diagnosis, UI drift, i18n mistakes, unverified fixes, and poor handoff.
+
+ShipGuard is not a security scanner, SAST tool, CLI, npm package, or PyPI package. This repository is a public skill library and workflow reference. The unscoped `shipguard` package name is already used by other projects on npm and PyPI, so this project does not publish or recommend package-manager installation commands for that name.
+
+## Why This Exists
+
+AI coding agents are fast, but speed is not enough for real app delivery.
+
+Mobile and frontend projects fail in predictable ways:
+
+- Scope is unclear before implementation starts.
+- A small bug fix accidentally changes a high-risk flow.
+- A UI tweak turns into a hidden refactor.
+- Figma work ships without screenshot or device checks.
+- i18n changes miss placeholders, line breaks, or long-text behavior.
+- A fix is described as done before it is actually verified.
+- The next engineer or agent cannot continue the work.
+
+ShipGuard turns those delivery risks into explicit skills that an agent can follow before, during, and after code changes.
+
+## Skills
+
+Core:
+
+- [startup-router](skills/core/startup-router/SKILL.md)
+- [local-plan-writer](skills/core/local-plan-writer/SKILL.md)
+- [handoff](skills/core/handoff/SKILL.md)
+
+Delivery:
+
+- [risk-preflight](skills/delivery/risk-preflight/SKILL.md)
+- [diagnose-loop](skills/delivery/diagnose-loop/SKILL.md)
+- [architecture-zoom-out](skills/delivery/architecture-zoom-out/SKILL.md)
+- [code-change-guardrails](skills/delivery/code-change-guardrails/SKILL.md)
+- [verification-loop](skills/delivery/verification-loop/SKILL.md)
+
+Specialized:
+
+- [i18n-baseline-rollout](skills/specialized/i18n-baseline-rollout/SKILL.md)
+- [figma-ui-delivery](skills/specialized/figma-ui-delivery/SKILL.md)
+
+## How To Use
+
+Copy only the skills you need into your agent's local skills directory, then adapt them to your project's rules, commands, risk areas, and documentation paths.
+
+Start with:
+
+1. `startup-router` to classify the task.
+2. `risk-preflight` when the task touches a risky user flow.
+3. `diagnose-loop` before changing unclear bugs.
+4. `code-change-guardrails` before implementation.
+5. `verification-loop` before claiming the fix is done.
+6. `handoff` when another agent or engineer may continue the work.
+
+For project-specific adaptation, read [How to Adapt ShipGuard to Your Project](docs/how-to-adapt-to-your-project.md).
+
+## Repository Structure
+
+```text
+skills/       Public agent skills
+templates/    Reusable output templates
+docs/         Philosophy, adaptation, privacy, and release checks
+examples/     Fully anonymized usage examples
+```
+
+## Privacy Rule
+
+Do not publish project names, internal documents, private paths, logs, screenshots, analytics keys, customer data, product strategy, or real business flows in public skills. Keep project-specific facts in your private workspace.
+
+Read [Privacy and Sanitization](docs/privacy-and-sanitization.md) before adapting private skills into public ones.
+
+## Roadmap
+
+Future packs may add deeper platform-specific skills for:
+
+- iOS
+- Flutter
+- Android
+- Web frontend
+
+The first version intentionally keeps the scope narrow: generic delivery skills for real mobile and frontend work.
+
+## License
+
+MIT. See [LICENSE](LICENSE).
