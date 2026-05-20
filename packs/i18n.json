@@ -1,0 +1,11 @@
+{
+  "name": "i18n",
+  "description": "Skills for localization keys, source text baselines, placeholders, long text, and multi-locale rollout.",
+  "skills": [
+    "skills/core/startup-router",
+    "skills/specialized/i18n-baseline-rollout",
+    "skills/delivery/code-change-guardrails",
+    "skills/delivery/verification-loop",
+    "skills/core/handoff"
+  ]
+}

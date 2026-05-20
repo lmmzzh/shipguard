@@ -14,7 +14,7 @@ pip install shipguard
 
 ## 1. 先复制 Core Pack
 
-大多数移动端和前端代码任务，先复制 Core Pack：
+大多数移动端 App 任务，以及交付风险相似的 Web 前端任务，可以先复制 Core Pack：
 
 ```text
 skills/core/startup-router

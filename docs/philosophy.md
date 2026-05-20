@@ -2,7 +2,7 @@
 
 AI coding agents are fast, but speed is not enough for real app delivery.
 
-ShipGuard is built around a simple idea: the risky parts of mobile and frontend work should be made explicit before an agent changes code. Scope, risk, diagnosis, verification, and handoff are not paperwork. They are the controls that keep a fast agent from making a small task harder to review or harder to recover from.
+ShipGuard is built around a simple idea: the risky parts of mobile-first app delivery should be made explicit before an agent changes code. Scope, risk, diagnosis, verification, and handoff are not paperwork. They are the controls that keep a fast agent from making a small task harder to review or harder to recover from. Some frontend app workflows share these risks, but the first version keeps the main focus on mobile delivery.
 
 ## Core Principles
 
@@ -37,4 +37,3 @@ A good skill is:
 - Honest about evidence and uncertainty
 
 ShipGuard is not meant to replace project judgment. It gives agents a better default way to ask the right questions before acting.
-

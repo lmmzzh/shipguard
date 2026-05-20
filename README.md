@@ -2,9 +2,11 @@
 
 [中文说明](README.zh-CN.md)
 
-Mobile & Frontend Agent Skills for AI-assisted app delivery.
+Mobile-first Agent Skills for AI-assisted app delivery.
 
-ShipGuard is a practical set of small, composable agent skills for mobile and frontend engineers shipping real apps with AI coding agents. It focuses on the parts that often break real delivery: unclear scope, risky user flows, weak diagnosis, UI drift, i18n mistakes, unverified fixes, and poor handoff.
+ShipGuard is a mobile-first set of small, composable agent skills for engineers shipping real apps with AI coding agents. It focuses on the parts that often break real delivery: unclear scope, risky user flows, weak diagnosis, UI drift, i18n mistakes, unverified fixes, and poor handoff.
+
+These skills are extracted from recent real-world mobile delivery work, then anonymized and generalized for public use. Many of them also apply to frontend app delivery, especially UI, i18n, verification, and handoff workflows, but the first version is intentionally mobile-first.
 
 ShipGuard is not a security scanner, SAST tool, CLI, npm package, or PyPI package. This repository is a public skill library and workflow reference. The unscoped `shipguard` package name is already used by other projects on npm and PyPI, so this project does not publish or recommend package-manager installation commands for that name.
 
@@ -12,7 +14,7 @@ ShipGuard is not a security scanner, SAST tool, CLI, npm package, or PyPI packag
 
 AI coding agents are fast, but speed is not enough for real app delivery.
 
-Mobile and frontend projects fail in predictable ways:
+Mobile app projects fail in predictable ways, and many frontend app projects share the same delivery risks:
 
 - Scope is unclear before implementation starts.
 - A small bug fix accidentally changes a high-risk flow.
@@ -72,11 +74,19 @@ Specialized skills:
 - [i18n-baseline-rollout](skills/specialized/i18n-baseline-rollout/SKILL.md)
 - [figma-ui-delivery](skills/specialized/figma-ui-delivery/SKILL.md)
 
+Pack manifests:
+
+- [core](packs/core.json)
+- [diagnosis](packs/diagnosis.json)
+- [ui](packs/ui.json)
+- [i18n](packs/i18n.json)
+- [full](packs/full.json)
+
 ## How To Use
 
 Copy only the skills you need into your agent's local skills directory, then adapt them to your project's rules, commands, risk areas, and documentation paths.
 
-For most mobile and frontend coding tasks, start with the Core Pack:
+For most mobile app tasks, and frontend app tasks with similar delivery risks, start with the Core Pack:
 
 1. `startup-router` to classify the task.
 2. `risk-preflight` when the task touches a risky user flow.
@@ -90,6 +100,7 @@ For project-specific adaptation, read [How to Adapt ShipGuard to Your Project](d
 
 ```text
 skills/       Public agent skills
+packs/        Skill pack manifests
 templates/    Reusable output templates
 docs/         Philosophy, adaptation, privacy, and release checks
 examples/     Fully anonymized usage examples
@@ -110,7 +121,7 @@ Future packs may add deeper platform-specific skills for:
 - Android
 - Web frontend
 
-The first version intentionally keeps the scope narrow: generic delivery skills for real mobile and frontend work.
+The first version intentionally keeps the scope narrow: mobile-first delivery skills with reusable workflows for adjacent frontend app work.
 
 ## License
 

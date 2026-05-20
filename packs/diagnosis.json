@@ -1,0 +1,12 @@
+{
+  "name": "diagnosis",
+  "description": "Skills for unclear bugs, flaky behavior, crashes, state issues, or environment-specific failures.",
+  "skills": [
+    "skills/core/startup-router",
+    "skills/delivery/diagnose-loop",
+    "skills/delivery/risk-preflight",
+    "skills/delivery/code-change-guardrails",
+    "skills/delivery/verification-loop",
+    "skills/core/handoff"
+  ]
+}

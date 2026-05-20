@@ -1,0 +1,11 @@
+{
+  "name": "core",
+  "description": "Default skills for safe AI-assisted mobile-first app changes, with reusable guardrails for adjacent frontend app work.",
+  "skills": [
+    "skills/core/startup-router",
+    "skills/delivery/risk-preflight",
+    "skills/delivery/code-change-guardrails",
+    "skills/delivery/verification-loop",
+    "skills/core/handoff"
+  ]
+}

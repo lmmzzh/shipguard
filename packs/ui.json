@@ -1,0 +1,12 @@
+{
+  "name": "ui",
+  "description": "Skills for Figma-driven UI delivery, shared screen structure, visual calibration, and screenshot verification.",
+  "skills": [
+    "skills/core/startup-router",
+    "skills/specialized/figma-ui-delivery",
+    "skills/delivery/architecture-zoom-out",
+    "skills/delivery/code-change-guardrails",
+    "skills/delivery/verification-loop",
+    "skills/core/handoff"
+  ]
+}

@@ -6,7 +6,7 @@ ShipGuard is not a package-manager install. Do not run `npm install shipguard`, 
 
 ## 1. Start With Core Pack
 
-For most mobile and frontend coding tasks, copy the Core Pack:
+For most mobile app tasks, and frontend app tasks with similar delivery risks, copy the Core Pack:
 
 ```text
 skills/core/startup-router

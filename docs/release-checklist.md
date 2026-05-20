@@ -22,17 +22,21 @@ Suggested scan:
 
 ```sh
 rg -n "company-name|product-name|private-module-name|internal-doc-path|absolute-private-path|customer-data|secret|token|analytics-key|experiment-key" .
-rg -n "package-manager install command for unscoped shipguard" .
+rg -n "Wellface|FaceScan|Subscription|Remote Config|A/B|\\.trae|docs/memory|week[0-9]+|/Users/" .
+rg -n "npm install shipguard|npx shipguard|pip install shipguard" .
 find . -name ".DS_Store" -o -name "*.log"
 ```
 
 Replace the project terms with your own private terms before publishing.
 
+Package-manager commands for the unscoped `shipguard` name may appear only as negative examples, such as "Do not run `npm install shipguard`." They must not appear in Quick Start, install instructions, or recommended commands.
+
 ## Naming
 
 - README clearly says ShipGuard is a skill library.
 - README does not describe ShipGuard as a scanner, CLI, npm package, or PyPI package.
-- README does not include package install commands for the unscoped `shipguard` name.
+- README does not recommend package install commands for the unscoped `shipguard` name.
+- README explains that ShipGuard is extracted from real mobile delivery work, then anonymized and generalized for public use.
 
 ## Links
 

@@ -2,9 +2,11 @@
 
 [English](README.md)
 
-ShipGuard 是一套面向移动端和前端项目的 AI Agent 协作 skills。
+ShipGuard 是一套移动端优先的 AI Agent 协作 skills，面向真实 App 交付场景。
 
 它关注真实交付里最容易出问题的地方：范围不清、风险流程被顺手改坏、问题没诊断清楚就开始改、Figma 还原缺少设备检查、多语言占位符和长文案出错、改完没有验证就说完成，以及下一轮工程师或 Agent 接不上上下文。
+
+这些 skills 来自近期真实移动端项目交付实践，经过脱敏和泛化后整理成公开版本。部分 skills 也适用于 Web 前端项目，尤其是 UI、多语言、验证和交接这类工作流。但第一版的主场仍然是移动端。
 
 ShipGuard 不是安全扫描器，不是 SAST 工具，不是 CLI，也不是 npm / PyPI 包。
 
@@ -20,7 +22,7 @@ pip install shipguard
 
 ## 为什么需要它
 
-AI coding agents 很快，但真实移动端和前端项目里，快不等于能安全交付。
+AI coding agents 很快，但真实移动端项目里，快不等于能安全交付。很多 Web 前端项目也会遇到相似的交付风险。
 
 常见问题通常不是模型完全不会写代码，而是：
 
@@ -104,10 +106,19 @@ Figma / UI 交付时：
 
 - [i18n-baseline-rollout](skills/specialized/i18n-baseline-rollout/SKILL.md)
 
+Pack manifest：
+
+- [core](packs/core.json)
+- [diagnosis](packs/diagnosis.json)
+- [ui](packs/ui.json)
+- [i18n](packs/i18n.json)
+- [full](packs/full.json)
+
 ## 仓库结构
 
 ```text
 skills/       公开版 Agent skills
+packs/        skill pack manifest
 templates/    可复用输出模板
 docs/         理念、上手、适配、隐私和发布检查
 examples/     已脱敏示例
@@ -130,7 +141,7 @@ examples/     已脱敏示例
 - Android
 - Web frontend
 
-第一版先保持克制：只提供移动端和前端真实交付里通用的 Agent 协作护栏。
+第一版先保持克制：提供移动端优先的 Agent 协作护栏，同时保留部分可复用到 Web 前端的工作流。
 
 ## License
 

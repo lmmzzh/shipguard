@@ -6,13 +6,21 @@ Use this index to choose the smallest set of ShipGuard skills for a task.
 
 | Pack | Use When | Skills |
 |---|---|---|
-| Core Pack | Most mobile or frontend code changes | `startup-router`, `risk-preflight`, `code-change-guardrails`, `verification-loop`, `handoff` |
+| Core Pack | Most mobile app changes, and frontend app changes with similar delivery risks | `startup-router`, `risk-preflight`, `code-change-guardrails`, `verification-loop`, `handoff` |
 | Diagnosis Pack | Bug cause is unclear | `startup-router`, `diagnose-loop`, `risk-preflight`, `code-change-guardrails`, `verification-loop`, `handoff` |
 | UI Pack | Figma or UI delivery | `figma-ui-delivery`, `architecture-zoom-out`, `verification-loop`, `handoff` |
 | i18n Pack | Localization or copy key changes | `i18n-baseline-rollout`, `verification-loop`, `handoff` |
 | Full Pack | You are building a complete local agent workflow | all skills |
 
 Start with the Core Pack unless the task clearly needs a specialized pack.
+
+The same pack definitions are available as manifests:
+
+- [core](../packs/core.json)
+- [diagnosis](../packs/diagnosis.json)
+- [ui](../packs/ui.json)
+- [i18n](../packs/i18n.json)
+- [full](../packs/full.json)
 
 ## Core Skills
 

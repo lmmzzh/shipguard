@@ -1,6 +1,6 @@
 # Contributing
 
-ShipGuard accepts small, practical skills that help AI agents work more safely in real mobile and frontend projects.
+ShipGuard accepts small, practical skills that help AI agents work more safely in real mobile-first app delivery. Frontend app workflows are welcome when they share the same delivery risks or are clearly marked as future platform-specific work.
 
 ## Contribution Rules
 
