@@ -3,12 +3,15 @@
   "description": "All ShipGuard skills for building a complete local mobile-first agent workflow.",
   "skills": [
     "skills/core/startup-router",
+    "skills/core/scope-declaration",
     "skills/core/local-plan-writer",
+    "skills/core/judgement-log",
     "skills/core/handoff",
     "skills/delivery/risk-preflight",
     "skills/delivery/diagnose-loop",
     "skills/delivery/architecture-zoom-out",
     "skills/delivery/code-change-guardrails",
+    "skills/core/scope-audit",
     "skills/delivery/verification-loop",
     "skills/specialized/i18n-baseline-rollout",
     "skills/specialized/figma-ui-delivery"

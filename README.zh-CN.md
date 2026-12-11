@@ -40,12 +40,15 @@ ShipGuard 把这些问题拆成一组可以复制使用的 skills，让 Agent �
 
 第一次使用，不要先研究全部 skills，直接从 Core Pack 开始。
 
-复制下面 5 个 skills 到你的 Agent 本地 skills 目录：
+复制下面 8 个 skills 到你的 Agent 本地 skills 目录：
 
 - [startup-router](skills/core/startup-router/SKILL.md)
+- [scope-declaration](skills/core/scope-declaration/SKILL.md)
 - [risk-preflight](skills/delivery/risk-preflight/SKILL.md)
 - [code-change-guardrails](skills/delivery/code-change-guardrails/SKILL.md)
+- [scope-audit](skills/core/scope-audit/SKILL.md)
 - [verification-loop](skills/delivery/verification-loop/SKILL.md)
+- [judgement-log](skills/core/judgement-log/SKILL.md)
 - [handoff](skills/core/handoff/SKILL.md)
 
 然后对 Agent 说：
@@ -70,18 +73,24 @@ Core Pack 是默认推荐的最小组合。
 它包含：
 
 1. `startup-router`：先判断这次任务属于诊断、风险预检、代码修改、验证还是交接。
-2. `risk-preflight`：任务可能碰到高风险流程时，先说清楚允许改什么、不能碰什么。
-3. `code-change-guardrails`：真正改代码前，锁住改动范围，避免顺手扩改。
-4. `verification-loop`：改完后区分已经验证的证据和还没验证的风险。
-5. `handoff`：需要下一轮接手时，整理改了什么、验证了什么、还剩什么。
+2. `scope-declaration`：动任何文件之前，先把本轮能改什么、不能碰什么、怎么算通过写成显式记录。
+3. `risk-preflight`：任务可能碰到高风险流程时，先说清楚允许改什么、不能碰什么。
+4. `code-change-guardrails`：真正改代码前，锁住改动范围，避免顺手扩改。
+5. `scope-audit`：改完后把实际改动和声明逐条对账，越界要一条条列出来，不做汇总。
+6. `verification-loop`：改完后区分已经验证的证据和还没验证的风险。
+7. `judgement-log`：人做了仓库记不住的判断时（审批意见、放弃的方案、真机确认）立刻记下来。
+8. `handoff`：需要下一轮接手时，整理改了什么、验证了什么、还剩什么。
 
 这条流程可以理解成：
 
 ```text
 先判断任务
+-> 声明本轮范围
 -> 再看风险
 -> 改代码前守边界
--> 改完验证
+-> 改完对账越界
+-> 验证
+-> 记下人的判断
 -> 需要时交接
 ```
 

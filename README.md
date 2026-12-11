@@ -33,9 +33,12 @@ New here? Start with the Core Pack.
 Copy these skills into your agent's local skills directory:
 
 - [startup-router](skills/core/startup-router/SKILL.md)
+- [scope-declaration](skills/core/scope-declaration/SKILL.md)
 - [risk-preflight](skills/delivery/risk-preflight/SKILL.md)
 - [code-change-guardrails](skills/delivery/code-change-guardrails/SKILL.md)
+- [scope-audit](skills/core/scope-audit/SKILL.md)
 - [verification-loop](skills/delivery/verification-loop/SKILL.md)
+- [judgement-log](skills/core/judgement-log/SKILL.md)
 - [handoff](skills/core/handoff/SKILL.md)
 
 Then ask your agent:
@@ -55,9 +58,12 @@ For setup details, see:
 Core Pack:
 
 - [startup-router](skills/core/startup-router/SKILL.md)
+- [scope-declaration](skills/core/scope-declaration/SKILL.md)
 - [risk-preflight](skills/delivery/risk-preflight/SKILL.md)
 - [code-change-guardrails](skills/delivery/code-change-guardrails/SKILL.md)
+- [scope-audit](skills/core/scope-audit/SKILL.md)
 - [verification-loop](skills/delivery/verification-loop/SKILL.md)
+- [judgement-log](skills/core/judgement-log/SKILL.md)
 - [handoff](skills/core/handoff/SKILL.md)
 
 Other core skills:
@@ -89,10 +95,13 @@ Copy only the skills you need into your agent's local skills directory, then ada
 For most mobile app tasks, and frontend app tasks with similar delivery risks, start with the Core Pack:
 
 1. `startup-router` to classify the task.
-2. `risk-preflight` when the task touches a risky user flow.
-3. `code-change-guardrails` before implementation.
-4. `verification-loop` before claiming the fix is done.
-5. `handoff` when another agent or engineer may continue the work.
+2. `scope-declaration` to write down what this round may touch before any file changes.
+3. `risk-preflight` when the task touches a risky user flow.
+4. `code-change-guardrails` before implementation.
+5. `scope-audit` to reconcile the actual changes against the declared scope.
+6. `verification-loop` before claiming the fix is done.
+7. `judgement-log` when a person makes a decision the repository cannot record.
+8. `handoff` when another agent or engineer may continue the work.
 
 For project-specific adaptation, read [How to Adapt ShipGuard to Your Project](docs/how-to-adapt-to-your-project.md).
 

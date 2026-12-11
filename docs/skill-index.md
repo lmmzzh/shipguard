@@ -6,7 +6,7 @@ Use this index to choose the smallest set of ShipGuard skills for a task.
 
 | Pack | Use When | Skills |
 |---|---|---|
-| Core Pack | Most mobile app changes, and frontend app changes with similar delivery risks | `startup-router`, `risk-preflight`, `code-change-guardrails`, `verification-loop`, `handoff` |
+| Core Pack | Most mobile app changes, and frontend app changes with similar delivery risks | `startup-router`, `scope-declaration`, `risk-preflight`, `code-change-guardrails`, `scope-audit`, `verification-loop`, `judgement-log`, `handoff` |
 | Diagnosis Pack | Bug cause is unclear | `startup-router`, `diagnose-loop`, `risk-preflight`, `code-change-guardrails`, `verification-loop`, `handoff` |
 | UI Pack | Figma or UI delivery | `figma-ui-delivery`, `architecture-zoom-out`, `verification-loop`, `handoff` |
 | i18n Pack | Localization or copy key changes | `i18n-baseline-rollout`, `verification-loop`, `handoff` |
@@ -29,6 +29,9 @@ The same pack definitions are available as manifests:
 | startup-router | `skills/core/startup-router` | The task entry is unclear and the agent needs to choose a workflow | Task type, risk level, next skill |
 | local-plan-writer | `skills/core/local-plan-writer` | A plan should be saved locally before implementation | Local markdown plan |
 | handoff | `skills/core/handoff` | Another agent or engineer may continue the work | Handoff summary with verified and unverified items |
+| scope-declaration | `skills/core/scope-declaration` | The agent is about to change files | Goal, allowed paths, do-not-touch list, acceptance criteria, baseline |
+| scope-audit | `skills/core/scope-audit` | Files were changed under a declared scope | Out-of-scope files, do-not-touch hits, counts, next action |
+| judgement-log | `skills/core/judgement-log` | A person made a decision the repository cannot record | Review note, abandoned approach with reason, or verification result |
 
 ## Delivery Skills
 
@@ -53,11 +56,14 @@ Use this simple rule:
 
 ```text
 Unclear task -> startup-router
+About to change files -> scope-declaration
 Risky flow -> risk-preflight
 Unclear bug -> diagnose-loop
 Large structure change -> architecture-zoom-out
 About to edit code -> code-change-guardrails
+Files changed under a declared scope -> scope-audit
 About to say done -> verification-loop
+A person made a decision -> judgement-log
 Another person or agent may continue -> handoff
 Figma UI -> figma-ui-delivery
 i18n -> i18n-baseline-rollout
