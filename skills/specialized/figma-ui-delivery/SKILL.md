@@ -1,11 +1,13 @@
 ---
 name: figma-ui-delivery
-description: Use when implementing UI from Figma or screenshots, especially across related screens, shared components, or design states.
+description: "Group mockups, Figma designs or screenshots into page families and state matrices. Implement UI only when authorized."
 ---
 
 # Figma UI Delivery
 
 ## Purpose
+
+Planning stops at a state matrix and acceptance criteria unless the user also requests implementation.
 
 Plan UI implementation in two stages: first structure and components, then visual calibration.
 

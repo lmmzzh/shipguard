@@ -1,137 +1,46 @@
 # ShipGuard
 
-[中文说明](README.zh-CN.md)
+[简体中文](README.zh-CN.md) · [v0.2.0](https://github.com/lmmzzh/shipguard/releases/tag/v0.2.0) · [First session](docs/quick-start.md) · [All packs](docs/skill-index.md) · [Changes](CHANGELOG.md)
 
-Mobile-first Agent Skills for AI-assisted app delivery.
+Give a coding agent a clear boundary for mobile and frontend work, then review what actually changed.
 
-ShipGuard is a mobile-first set of small, composable agent skills for engineers shipping real apps with AI coding agents. It focuses on the parts that often break real delivery: unclear scope, risky user flows, weak diagnosis, UI drift, i18n mistakes, unverified fixes, and poor handoff.
+> Replace the subscription view. Preserve purchase, restore and eligibility. Analyze first.
 
-These skills are extracted from recent real-world mobile delivery work, then anonymized and generalized for public use. Many of them also apply to frontend app delivery, especially UI, i18n, verification, and handoff workflows, but the first version is intentionally mobile-first.
+| Moment | What a useful answer looks like |
+| --- | --- |
+| Before editing | Identify the entry and fallback. Keep billing semantics unchanged. |
+| Reviewing the diff | Separate the allowed view edit from a prior notes edit. Flag any change in eligibility. |
+| Handoff | List observed results, unknowns and the next check. Never infer device testing from a diff. |
 
-ShipGuard is not a security scanner, SAST tool, CLI, npm package, or PyPI package. This repository is a public skill library and workflow reference. The unscoped `shipguard` package name is already used by other projects on npm and PyPI, so this project does not publish or recommend package-manager installation commands for that name.
+[Walk through all four outcomes](examples/sub-01.md) · [Try a stale response diagnosis](examples/anonymized-mobile-bug-diagnosis.md) · [Plan a UI handoff](examples/anonymized-ui-delivery-plan.md)
 
-## Why This Exists
+## Try Core
 
-AI coding agents are fast, but speed is not enough for real app delivery.
+Download `shipguard-core-v0.2.0.zip` from the [release](https://github.com/lmmzzh/shipguard/releases/tag/v0.2.0) or use this checkout. The ZIP contains a flat `skills/` directory, its source manifest and license. The paths below refer to the full source tree.
 
-Mobile app projects fail in predictable ways, and many frontend app projects share the same delivery risks:
+Copy the selected folders into a test project's `.agents/skills/`, one directory per skill. Skip existing copies. Start a fresh session and try the request above. For the first step expect a read-only assessment. A simple title request needs no workflow.
 
-- Scope is unclear before implementation starts.
-- A small bug fix accidentally changes a high-risk flow.
-- A UI tweak turns into a hidden refactor.
-- Figma work ships without screenshot or device checks.
-- i18n changes miss placeholders, line breaks, or long-text behavior.
-- A fix is described as done before it is actually verified.
-- The next engineer or agent cannot continue the work.
+<!-- pack:start -->
+1. [startup-router](skills/core/startup-router/SKILL.md) · `skills/core/startup-router`
+2. [scope-declaration](skills/core/scope-declaration/SKILL.md) · `skills/core/scope-declaration`
+3. [risk-preflight](skills/delivery/risk-preflight/SKILL.md) · `skills/delivery/risk-preflight`
+4. [code-change-guardrails](skills/delivery/code-change-guardrails/SKILL.md) · `skills/delivery/code-change-guardrails`
+5. [scope-audit](skills/core/scope-audit/SKILL.md) · `skills/core/scope-audit`
+6. [verification-loop](skills/delivery/verification-loop/SKILL.md) · `skills/delivery/verification-loop`
+7. [judgement-log](skills/core/judgement-log/SKILL.md) · `skills/core/judgement-log`
+8. [handoff](skills/core/handoff/SKILL.md) · `skills/core/handoff`
+<!-- pack:end -->
 
-ShipGuard turns those delivery risks into explicit skills that an agent can follow before, during, and after code changes.
+Choose the smallest useful subset. A missing specialist has a fallback in [startup-router](skills/core/startup-router/SKILL.md). These are instructions for agents. File writes and verification still require the host's controls and real evidence. No package-manager installation is needed.
 
-## Quick Start
+## Adoption
 
-New here? Start with the Core Pack.
+- [Use with Codex](docs/use-with-codex.md) · [Upgrading and removing](docs/quick-start.md) · [Project-specific settings](docs/how-to-adapt-to-your-project.md)
+- [Mixing skill sources](docs/compatibility.md) · [Privacy](docs/privacy-and-sanitization.md) · [Routing evaluation](evaluations/README.md)
+- [Declaration](templates/scope-declaration.md) · [Audit](templates/scope-audit.md) · [Decision log](templates/judgement-log.md)
 
-Copy these skills into your agent's local skills directory:
+Need repository setup? Use [Workflow Kit](https://github.com/lmmzzh/codex-workflow-kit). For native platform checks see [iOS Skills](https://github.com/lmmzzh/ios-ai-collaboration-skills). [PatchTrail](https://github.com/lmmzzh/patchtrail) records file evidence. Each can run independently.
 
-- [startup-router](skills/core/startup-router/SKILL.md)
-- [scope-declaration](skills/core/scope-declaration/SKILL.md)
-- [risk-preflight](skills/delivery/risk-preflight/SKILL.md)
-- [code-change-guardrails](skills/delivery/code-change-guardrails/SKILL.md)
-- [scope-audit](skills/core/scope-audit/SKILL.md)
-- [verification-loop](skills/delivery/verification-loop/SKILL.md)
-- [judgement-log](skills/core/judgement-log/SKILL.md)
-- [handoff](skills/core/handoff/SKILL.md)
+## Maintenance
 
-Then ask your agent:
-
-```text
-Use ShipGuard startup-router to classify this task before changing code.
-```
-
-For setup details, see:
-
-- [Quick Start](docs/quick-start.md)
-- [Skill Index](docs/skill-index.md)
-- [Use With Codex](docs/use-with-codex.md)
-
-## Skills
-
-Core Pack:
-
-- [startup-router](skills/core/startup-router/SKILL.md)
-- [scope-declaration](skills/core/scope-declaration/SKILL.md)
-- [risk-preflight](skills/delivery/risk-preflight/SKILL.md)
-- [code-change-guardrails](skills/delivery/code-change-guardrails/SKILL.md)
-- [scope-audit](skills/core/scope-audit/SKILL.md)
-- [verification-loop](skills/delivery/verification-loop/SKILL.md)
-- [judgement-log](skills/core/judgement-log/SKILL.md)
-- [handoff](skills/core/handoff/SKILL.md)
-
-Other core skills:
-
-- [local-plan-writer](skills/core/local-plan-writer/SKILL.md)
-
-Delivery skills:
-
-- [diagnose-loop](skills/delivery/diagnose-loop/SKILL.md)
-- [architecture-zoom-out](skills/delivery/architecture-zoom-out/SKILL.md)
-
-Specialized skills:
-
-- [i18n-baseline-rollout](skills/specialized/i18n-baseline-rollout/SKILL.md)
-- [figma-ui-delivery](skills/specialized/figma-ui-delivery/SKILL.md)
-
-Pack manifests:
-
-- [core](packs/core.json)
-- [diagnosis](packs/diagnosis.json)
-- [ui](packs/ui.json)
-- [i18n](packs/i18n.json)
-- [full](packs/full.json)
-
-## How To Use
-
-Copy only the skills you need into your agent's local skills directory, then adapt them to your project's rules, commands, risk areas, and documentation paths.
-
-For most mobile app tasks, and frontend app tasks with similar delivery risks, start with the Core Pack:
-
-1. `startup-router` to classify the task.
-2. `scope-declaration` to write down what this round may touch before any file changes.
-3. `risk-preflight` when the task touches a risky user flow.
-4. `code-change-guardrails` before implementation.
-5. `scope-audit` to reconcile the actual changes against the declared scope.
-6. `verification-loop` before claiming the fix is done.
-7. `judgement-log` when a person makes a decision the repository cannot record.
-8. `handoff` when another agent or engineer may continue the work.
-
-For project-specific adaptation, read [How to Adapt ShipGuard to Your Project](docs/how-to-adapt-to-your-project.md).
-
-## Repository Structure
-
-```text
-skills/       Public agent skills
-packs/        Skill pack manifests
-templates/    Reusable output templates
-docs/         Philosophy, adaptation, privacy, and release checks
-examples/     Fully anonymized usage examples
-```
-
-## Privacy Rule
-
-Do not publish project names, internal documents, private paths, logs, screenshots, analytics keys, customer data, product strategy, or real business flows in public skills. Keep project-specific facts in your private workspace.
-
-Read [Privacy and Sanitization](docs/privacy-and-sanitization.md) before adapting private skills into public ones.
-
-## Roadmap
-
-Future packs may add deeper platform-specific skills for:
-
-- iOS
-- Flutter
-- Android
-- Web frontend
-
-The first version intentionally keeps the scope narrow: mobile-first delivery skills with reusable workflows for adjacent frontend app work.
-
-## License
-
-MIT. See [LICENSE](LICENSE).
+Run `node scripts/check-packs.mjs` and `python3 scripts/check_docs.py`. Edit [pack manifests](packs) first, then refresh generated lists with `node scripts/check-packs.mjs --write`. Review the [release checklist](docs/release-checklist.md) and [contribution guide](CONTRIBUTING.md). [MIT](LICENSE).

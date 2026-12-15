@@ -1,149 +1,28 @@
-# Quick Start
+# First session
 
-ShipGuard is a skill library, not a CLI or package-manager tool.
+[简体中文](quick-start.zh-CN.md) · [Codex setup](use-with-codex.md) · [Other packs](skill-index.md)
 
-You start by copying a small pack of skills into your agent's local skills directory, then adapting project-specific details such as build commands, risky flows, verification commands, and documentation paths.
+Use a temporary project first. This is a collection of skills, distributed as directories. Choose the [Core manifest](../packs/core.json) from one revision.
 
-## 1. Start With The Core Pack
+<!-- pack:start -->
+1. [startup-router](../skills/core/startup-router/SKILL.md) · `skills/core/startup-router`
+2. [scope-declaration](../skills/core/scope-declaration/SKILL.md) · `skills/core/scope-declaration`
+3. [risk-preflight](../skills/delivery/risk-preflight/SKILL.md) · `skills/delivery/risk-preflight`
+4. [code-change-guardrails](../skills/delivery/code-change-guardrails/SKILL.md) · `skills/delivery/code-change-guardrails`
+5. [scope-audit](../skills/core/scope-audit/SKILL.md) · `skills/core/scope-audit`
+6. [verification-loop](../skills/delivery/verification-loop/SKILL.md) · `skills/delivery/verification-loop`
+7. [judgement-log](../skills/core/judgement-log/SKILL.md) · `skills/core/judgement-log`
+8. [handoff](../skills/core/handoff/SKILL.md) · `skills/core/handoff`
+<!-- pack:end -->
 
-If you are not sure what to install first, start with the Core Pack:
+## Install and verify
 
-```text
-skills/core/startup-router
-skills/delivery/risk-preflight
-skills/delivery/code-change-guardrails
-skills/delivery/verification-loop
-skills/core/handoff
-```
+Copy each whole directory above into your agent's project skills folder. Keep the folder name and SKILL.md. Do not copy a second version of a skill already installed. Compare [existing workflow kits](compatibility.md) before copying. For Codex open a fresh session and check that the selected names are discoverable.
 
-This pack gives an agent a lightweight delivery flow:
+> Inspect a subscription-screen replacement. Keep purchase, restore and eligibility behavior unchanged. Analysis only.
 
-```text
-classify the task
--> check risk
--> guard code changes
--> verify the result
--> hand off cleanly
-```
+Expect a read-only boundary, protected behavior and a verification plan. No product files should change. Compare the [four outcomes](../examples/sub-01.md). If you authorize an edit later, reuse that scope, record earlier changes, review this task's delta and label any missing evidence.
 
-## 2. Copy The Skills
+## Upgrade and removal
 
-Copy each selected skill folder into your agent's local skills directory.
-
-Each folder must keep its `SKILL.md` file:
-
-```text
-startup-router/
-  SKILL.md
-risk-preflight/
-  SKILL.md
-code-change-guardrails/
-  SKILL.md
-verification-loop/
-  SKILL.md
-handoff/
-  SKILL.md
-```
-
-If your agent requires a different directory layout, keep the skill content but follow that agent's local skill installation rules.
-
-For Codex, see [Use With Codex](use-with-codex.md).
-
-## 3. Try The First Prompt
-
-After copying the Core Pack, try this prompt in a real coding task:
-
-```text
-Use ShipGuard startup-router to classify this task before changing code.
-```
-
-If the task touches a risky user flow, continue with:
-
-```text
-Use ShipGuard risk-preflight before making code changes.
-```
-
-Before implementation, ask:
-
-```text
-Use ShipGuard code-change-guardrails for this change.
-```
-
-Before claiming the work is done, ask:
-
-```text
-Use ShipGuard verification-loop and separate verified evidence from remaining risk.
-```
-
-When another engineer or agent may continue the task, ask:
-
-```text
-Use ShipGuard handoff to summarize what changed, what was verified, what remains risky, and where to continue.
-```
-
-## 4. Adapt To Your Project
-
-Before using ShipGuard in a real project, adapt the copied skills.
-
-At minimum, update:
-
-- project build commands
-- test commands
-- simulator, emulator, browser, or device checks
-- high-risk user flows
-- protected directories
-- documentation paths
-- handoff location
-- team-specific verification expectations
-
-Do not copy private project facts into this public repository.
-
-Keep private project names, internal paths, screenshots, logs, analytics keys, customer data, and product strategy in your private workspace.
-
-For adaptation guidance, read [How to Adapt ShipGuard to Your Project](how-to-adapt-to-your-project.md).
-
-## 5. Pick Another Pack When Needed
-
-Use the Core Pack first. Add other skills only when the task needs them.
-
-Diagnosis tasks:
-
-```text
-skills/delivery/diagnose-loop
-```
-
-Architecture or large refactor tasks:
-
-```text
-skills/delivery/architecture-zoom-out
-skills/core/local-plan-writer
-```
-
-Figma or UI delivery:
-
-```text
-skills/specialized/figma-ui-delivery
-```
-
-i18n or localization work:
-
-```text
-skills/specialized/i18n-baseline-rollout
-```
-
-For a full list, read [Skill Index](skill-index.md).
-
-## 6. What ShipGuard Does Not Do
-
-ShipGuard does not prove that code is correct.
-
-It does not replace:
-
-- builds
-- tests
-- simulator, emulator, browser, or real-device checks
-- product review
-- security review
-- human judgment
-
-ShipGuard helps an agent work with clearer scope, risk, verification, and handoff.
+Users of the original five Core folders can add scope-declaration, scope-audit and judgement-log. Compare your router and existing skills with this revision in a temporary directory. Back up edited folders, merge only desired differences and restart discovery. Roll back from that backup. To remove, delete only the folders you installed and did not modify. No service or background process is installed.

@@ -1,53 +1,34 @@
 ---
 name: scope-audit
-description: Use after an agent has changed files, to reconcile the actual changes against the declared scope and report every out-of-scope change as a countable item.
+description: "Audit a declared scope against a baseline when reviewing ambiguous, high-risk or multi-owner changes. Skip simple file listings and routine local edits."
 ---
 
 # Scope Audit
 
 ## Purpose
 
-Make drift visible after the fact, in numbers rather than impressions.
+Determine which changes can actually be attributed to this task and which violate its boundary.
 
-An agent cannot be prevented from writing an unauthorized file. It can be held to a written boundary: every changed file is either inside the declared scope or it is a violation, and violations are listed one by one.
+## When to use
 
-## When To Use
+Files changed under a declaration, a handoff needs a scope review or several tasks share a working tree.
 
-- Files were changed under a declared scope.
-- The user is about to review, stage, or commit a diff.
-- Several rounds of work are uncommitted and it is unclear which round a file belongs to.
-- The user asks whether the agent stayed inside the agreed boundary.
+## When not to use
 
-## When Not To Use
-
-- No scope was declared for this round. Declare first, then audit.
-- The work was read-only.
-- The diff is being audited for correctness rather than boundary compliance. Use a review skill for that.
+A read-only question or a general correctness review has no declared change to audit. With no starting evidence, report that limitation and an inventory only.
 
 ## Steps
 
-1. Collect the actual changed files from version control, including untracked files.
-2. Compare each file against the declared allowed paths.
-3. List every file that no declared path covers. Do not summarize, do not group, do not drop entries.
-4. List every file that touches the do-not-touch list, even when it is also inside the allowed scope.
-5. Separate tool-managed state files from product changes, so the tool's own writes do not look like violations.
-6. Report the counts: declared paths, changed files, out-of-scope files, do-not-touch hits.
-7. State what must happen before the change can be accepted: update the declaration, or revert the file.
+1. Retrieve the original scope, exclusions, baseline and subsequent amendments. Check the project root relative to the Git root.
+2. Inspect staged, unstaged, untracked, renamed and deleted paths. Include commits since the recorded start. Use a separate repository-wide view to spot sibling projects. Compare contents with the baseline, not only the latest commit.
+3. Partition the affected paths into current task, inherited only, independently attributed parallel work, tool state and unknown. Give each path one primary category. Flag overlap separately when the same file had earlier edits. For overlapping hunks, use baseline evidence or mark attribution unknown.
+4. Check task paths against exact files or slash-delimited directory prefixes. Deny wins. Inspect the actual change for forbidden behavior even inside allowed paths. List each violation once and identify all reasons.
+5. Report missing files, unavailable diffs or an incomplete index. Incomplete evidence or uncertain overlap prevents a clean conclusion. A mere change in another project is not proof of a violation.
 
-## Output Requirements
+## Output requirements
 
-Return:
+Give the baseline, category counts and paths, overlap, declared versus changed paths, every confirmed violation, potential violations requiring ownership evidence and one next action. Keep private details local. Verification of behavior is a separate step.
 
-- Declared scope, as written
-- Changed files, with counts
-- Out-of-scope files, one line each
-- Do-not-touch hits, one line each
-- Counts for all of the above
-- The single next action
+## Forbidden actions
 
-## Forbidden Actions
-
-- Do not report "mostly within scope" or any other summary in place of the file list.
-- Do not silently add a file to the allowed scope to make the audit pass. Changing the declaration is the user's decision.
-- Do not revert or fix an out-of-scope change without saying so first.
-- Do not treat an empty violation list as proof that the change is correct. It only proves the boundary held.
+Do not expand an allowance to hide a violation. Do not stage, restore or delete another contributor's work, or silently classify unidentified files as task-owned. Retain evidence and ask for the smallest missing decision before any corrective edit beyond scope.

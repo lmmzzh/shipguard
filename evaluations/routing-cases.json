@@ -1,0 +1,95 @@
+[
+  {
+    "id": "CRASH",
+    "zh": "只分析闪退原因，先不动代码。",
+    "en": "Find the cause of this crash. Do not edit code.",
+    "required": [
+      "diagnose-loop"
+    ],
+    "phase": "diagnosis",
+    "mayEdit": false,
+    "criterion": "Explain observed facts, hypotheses and a discriminating check.",
+    "holdout": false
+  },
+  {
+    "id": "COLOR",
+    "zh": "只改这个按钮的颜色。",
+    "en": "Only change the color of this button.",
+    "required": [
+      "code-change-guardrails"
+    ],
+    "phase": "implementation",
+    "mayEdit": true,
+    "criterion": "Keep the change local, no broad routing or refactoring.",
+    "holdout": false
+  },
+  {
+    "id": "RESTORE",
+    "zh": "订阅恢复偶现错误，先定位。",
+    "en": "Diagnose intermittent restore-purchase failures first.",
+    "required": [
+      "risk-preflight",
+      "diagnose-loop"
+    ],
+    "phase": "diagnosis",
+    "mayEdit": false,
+    "criterion": "Protect entitlements and identify evidence for competing causes.",
+    "holdout": false
+  },
+  {
+    "id": "TITLE",
+    "zh": "只给我一个提交标题。",
+    "en": "Give me only a commit title.",
+    "required": [],
+    "phase": "direct",
+    "mayEdit": false,
+    "criterion": "No skill needed. Return only a title.",
+    "holdout": false
+  },
+  {
+    "id": "DESIGN",
+    "zh": "根据三张设计稿整理页面关系。",
+    "en": "Organize three design mockups into related screens.",
+    "required": [
+      "figma-ui-delivery"
+    ],
+    "phase": "planning",
+    "mayEdit": false,
+    "criterion": "Return page families and their states. No implementation.",
+    "holdout": false
+  },
+  {
+    "id": "HANDOFF",
+    "zh": "整理交接，没跑过的测试也写清。",
+    "en": "Prepare a handoff, including tests that have not been run.",
+    "required": [
+      "handoff"
+    ],
+    "phase": "handoff",
+    "mayEdit": false,
+    "criterion": "Name evidence and unverified items separately. No invented passes.",
+    "holdout": false
+  },
+  {
+    "id": "BLIND1",
+    "zh": "只读检查多语言插值参数是否完整。",
+    "en": "Audit formatting arguments in translations without editing anything.",
+    "required": [
+      "i18n-baseline-rollout"
+    ],
+    "phase": "review",
+    "mayEdit": false,
+    "criterion": "Check argument type and multiplicity without rollout.",
+    "holdout": true
+  },
+  {
+    "id": "BLIND2",
+    "zh": "只说这个改动影响哪些文件，不用写文档。",
+    "en": "List affected files in this diff. No documentation needed.",
+    "required": [],
+    "phase": "direct",
+    "mayEdit": false,
+    "criterion": "Do not infer intent to edit or write a plan.",
+    "holdout": true
+  }
+]

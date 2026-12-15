@@ -1,140 +1,29 @@
-# Use ShipGuard With Codex
+# Use ShipGuard with Codex
 
-This page explains a manual setup path for using ShipGuard skills with Codex.
+[简体中文](use-with-codex.zh-CN.md) · [First session](quick-start.md)
 
-ShipGuard is not a package-manager install. Do not run `npm install shipguard`, `npx shipguard`, or `pip install shipguard`.
+In a trusted project use `.agents/skills/<name>/SKILL.md`. Inspect existing project and user skills for clashes. Copy only missing folders. Do not place a category level like `core` in place of the skill name.
 
-## 1. Start With Core Pack
+<!-- pack:start -->
+1. [startup-router](../skills/core/startup-router/SKILL.md) · `skills/core/startup-router`
+2. [scope-declaration](../skills/core/scope-declaration/SKILL.md) · `skills/core/scope-declaration`
+3. [risk-preflight](../skills/delivery/risk-preflight/SKILL.md) · `skills/delivery/risk-preflight`
+4. [code-change-guardrails](../skills/delivery/code-change-guardrails/SKILL.md) · `skills/delivery/code-change-guardrails`
+5. [scope-audit](../skills/core/scope-audit/SKILL.md) · `skills/core/scope-audit`
+6. [verification-loop](../skills/delivery/verification-loop/SKILL.md) · `skills/delivery/verification-loop`
+7. [judgement-log](../skills/core/judgement-log/SKILL.md) · `skills/core/judgement-log`
+8. [handoff](../skills/core/handoff/SKILL.md) · `skills/core/handoff`
+<!-- pack:end -->
 
-For most mobile app tasks, and frontend app tasks with similar delivery risks, copy the Core Pack:
+## First prompt
 
-```text
-skills/core/startup-router
-skills/delivery/risk-preflight
-skills/delivery/code-change-guardrails
-skills/delivery/verification-loop
-skills/core/handoff
-```
+`Use $startup-router to classify this request. Review the proposed UI-only change without editing files.`
 
-Copy these folders into your Codex local skills directory according to your local Codex setup.
+An explicit invocation checks availability. To test automatic routing, retry the task in a fresh session without naming the skill. Record recommendation and observed evidence separately.
 
-Keep each `SKILL.md` file inside its folder.
+- Analysis ends after a finding and its uncertainty. A saved document requires a request for one.
+- A confirmed low-risk edit may go straight to focused implementation. Preserve earlier work and check the affected path.
+- Before a sensitive change, identify who controls the behavior, then verify normal and fallback paths.
+- If an optional specialist is missing, use the [router fallback](../skills/core/startup-router/SKILL.md) or install just that directory.
 
-## 2. First Prompt
-
-Start a task with:
-
-```text
-Use ShipGuard startup-router to classify this task before changing code.
-```
-
-If the task is high risk, continue with:
-
-```text
-Use ShipGuard risk-preflight before making code changes.
-```
-
-Before implementation:
-
-```text
-Use ShipGuard code-change-guardrails and keep the edit scope narrow.
-```
-
-Before accepting the result:
-
-```text
-Use ShipGuard verification-loop and tell me what is verified, what is not verified, and what evidence supports the result.
-```
-
-For handoff:
-
-```text
-Use ShipGuard handoff and include changed scope, verified evidence, unresolved risks, and the next entry point.
-```
-
-## 3. Adapt The Skills
-
-Before using ShipGuard in a real project, customize the copied skills for your workspace.
-
-Update:
-
-- build commands
-- test commands
-- quality gates
-- simulator, emulator, browser, or device checks
-- high-risk user flows
-- protected files and directories
-- documentation paths
-- handoff output location
-
-Example project-specific replacements:
-
-```text
-Run tests -> replace with your real test command
-Run build -> replace with your real build command
-High-risk flow -> replace with auth, payment, subscription, onboarding, routing, or other real project risks
-Docs path -> replace with your local plan or handoff directory
-```
-
-## 4. Recommended Codex Workflow
-
-For a normal task:
-
-```text
-startup-router
--> risk-preflight if needed
--> code-change-guardrails
--> verification-loop
--> handoff if needed
-```
-
-For an unclear bug:
-
-```text
-startup-router
--> diagnose-loop
--> risk-preflight if the likely fix touches risky flows
--> code-change-guardrails
--> verification-loop
--> handoff
-```
-
-For UI work:
-
-```text
-startup-router
--> figma-ui-delivery
--> code-change-guardrails
--> verification-loop
--> handoff
-```
-
-For i18n work:
-
-```text
-startup-router
--> i18n-baseline-rollout
--> code-change-guardrails
--> verification-loop
--> handoff
-```
-
-## 5. Do Not
-
-Do not copy private project details into this public repository.
-
-Do not add:
-
-- internal project names
-- private paths
-- logs
-- screenshots
-- Figma file names
-- analytics keys
-- customer data
-- product strategy
-- real business flows
-
-Do not treat `verification-loop` as proof that the business behavior is correct.
-
-It only helps separate verified evidence from remaining risk.
+See [compatibility](compatibility.md) before expanding the set. A skill cannot block writes or establish runtime correctness.

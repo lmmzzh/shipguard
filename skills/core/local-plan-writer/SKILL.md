@@ -1,6 +1,6 @@
 ---
 name: local-plan-writer
-description: Use when a diagnosis, preflight, architecture review, or implementation plan should be written into a local markdown document.
+description: "Write a local plan or investigation note when the user requests a saved document. Skip chat-only summaries, diagnosis and handoffs."
 ---
 
 # Local Plan Writer
@@ -13,10 +13,8 @@ This skill is for durable local notes, not for public documentation by default.
 
 ## When To Use
 
-- The user asks for a plan, implementation plan, diagnosis summary, preflight note, or handoff note.
-- The task is large enough that chat-only context may be lost.
-- The work spans multiple sessions.
-- The result needs a clear file path and status.
+- The user asks for a file or explicitly chooses to save an analysis or plan.
+- The target format and location are authorized. Follow the requested format.
 
 ## When Not To Use
 

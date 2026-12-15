@@ -16,7 +16,7 @@ Version control records what changed. It does not record why an approach was rej
 - A reviewer asked for changes, rejected an approach, or chose between alternatives.
 - An approach was tried and abandoned.
 - A person confirmed or refused an acceptance item, on a device or in the real app.
-- The agent is about to describe work as done and must separate confirmed from unconfirmed.
+- A new result changes a previously recorded judgement.
 
 ## When Not To Use
 
@@ -31,7 +31,7 @@ Version control records what changed. It does not record why an approach was rej
 3. For an abandoned approach, always record the reason. An abandoned approach without a reason will be tried again.
 4. For a verification result, name the exact acceptance item and the evidence: device, build, or manual step.
 5. Mark anything still unconfirmed as unconfirmed. Do not upgrade it later without new evidence.
-6. Append it to the round record rather than rewriting history.
+6. Give the entry an ID and date. Reference the earlier ID when correcting a decision. Append only to an authorized record. Otherwise return the entry in chat.
 
 ## Output Requirements
 

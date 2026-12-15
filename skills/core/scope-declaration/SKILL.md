@@ -1,53 +1,34 @@
 ---
 name: scope-declaration
-description: Use before an agent changes any file, to write down what this round may touch, what it must not touch, and how the change will be accepted.
+description: "Capture allowed changes, behavior to preserve and a starting snapshot for an authorized multi-file or risky change. Skip read-only work and fully scoped low-risk edits."
 ---
 
 # Scope Declaration
 
 ## Purpose
 
-Turn "what this round may change" from an implicit expectation into an explicit, checkable record before any file is edited.
+Define a reviewable boundary that survives pre-existing edits and handoffs.
 
-Without a written scope, drift is hard to catch: the diff looks plausible, and nobody can say which file was never authorized.
+## When to use
 
-## When To Use
+A change spans paths or owners, touches a protected behavior, or needs an explicit record against which later changes can be checked.
 
-- The agent is about to create, modify, rename, or delete files.
-- A plan or preflight exists and now needs to become an executable boundary.
-- The task touches more than one file or directory.
-- The user wants the change to be reviewable against an agreed boundary.
+## When not to use
 
-## When Not To Use
-
-- The work is read-only analysis, diagnosis, or review.
-- The task is a single-file fix whose scope is already stated in the request.
-- A current declaration already covers this exact round.
+The request is analysis or review only, a small edit is already fully bounded, or this exact change has a current declaration. Reuse valid user instructions.
 
 ## Steps
 
-1. Restate the goal in one sentence.
-2. List the files or directory prefixes this round is allowed to change.
-3. List what must not change, in the user's own words, including behaviour that must stay identical.
-4. List acceptance criteria that can be judged true or false.
-5. Record the current version control position, so this round can be separated from earlier uncommitted work.
-6. Ask the user to confirm the declaration before editing anything.
+1. Quote the relevant authorization and restate one outcome. Separate edit permission from publish, deploy, delete and data migration permission.
+2. Name exact project-relative files or narrow directory prefixes. Keep behavioral restrictions verbatim. A path allowance never overrides an explicit prohibition.
+3. Before editing, record the project root relative to its repository, revision or absence of a commit, staged, unstaged and untracked paths. For dirty files preserve a local patch or content digest and enough context to attribute hunks later. Avoid sharing source or secrets.
+4. State observable acceptance criteria, how each will be checked and who can confirm any external result.
+5. Proceed inside clear existing authorization. Ask only if a missing or conflicting fact changes scope. Preserve the original baseline if a later instruction changes the boundary.
 
-## Output Requirements
+## Output requirements
 
-Return:
+Give a short declaration with the goal, allowed paths, excluded behaviors, baseline, checks and unresolved decisions. Use the supplied scope declaration template only when a durable record is requested. The declaration may stay in chat.
 
-- Goal, in one sentence
-- Allowed paths
-- Do-not-touch list, kept as the user phrased it
-- Acceptance criteria
-- Baseline position
-- Explicit request for confirmation
+## Forbidden actions
 
-## Forbidden Actions
-
-- Do not start editing before the declaration is confirmed.
-- Do not declare a whole source root, a wildcard covering unrelated modules, or "everything under the app" as the allowed scope. A scope that wide cannot detect drift.
-- Do not rewrite the user's do-not-touch list into paths the user did not name. Keep the original wording.
-- Do not carry a previous round's declaration forward without re-confirming it.
-- Do not treat an acceptance criterion as satisfied because the code was written.
+Do not widen paths to include a whole repository, mark tests passed in advance, reset another person's changes or assume the same authorization for unrelated work.

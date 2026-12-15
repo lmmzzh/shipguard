@@ -1,6 +1,6 @@
 ---
 name: code-change-guardrails
-description: Use before implementation to keep mobile or frontend code changes scoped, reviewable, reversible, and free of temporary debug leftovers.
+description: "Implement authorized changes within scope. For a small, fully specified edit, handle the local diff and focused check here in a single step. Skip analysis-only requests."
 ---
 
 # Code Change Guardrails
@@ -16,14 +16,15 @@ This skill protects confirmed scope, known-good flows, project conventions, and 
 - The agent is about to modify source code, tests, configuration, assets, or localization files.
 - The task touches user-visible behavior.
 - The task involves temporary debug, mock, bypass, force flags, or local-only entries.
-- The user asks for commit scope or a commit title.
 - The change follows diagnosis, preflight, architecture review, or a plan.
 
 ## When Not To Use
 
-- The task is only a conceptual explanation.
+- The user only needs a title, a summary of a diff or a conceptual explanation.
 - The user explicitly asks not to modify files.
 - The work is still in diagnosis and no fix direction exists.
+
+For a narrow edit, check the relevant usage, apply the smallest change, inspect the diff and run the focused check available. State the outcome briefly. Reserve the full checklist for changes with meaningful dependencies or risk.
 
 ## Pre-Change Checks
 
@@ -32,7 +33,7 @@ This skill protects confirmed scope, known-good flows, project conventions, and 
 3. Confirm files or modules not to touch.
 4. Identify known-good flows to preserve.
 5. Classify the change: bug fix, feature, UI, i18n, refactor, config, or temporary verification support.
-6. Check whether `risk-preflight` is required first.
+6. For protected flows identify invariants, rollback and checks. Use `risk-preflight` when available.
 7. Check whether project instructions require a specific comment, test, or commit style.
 8. Ask before expanding scope.
 

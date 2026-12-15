@@ -1,0 +1,77 @@
+{
+  "id": "SUB-01",
+  "purpose": "Follow-up audit exercise with additional synthetic changes",
+  "baseline": "A",
+  "allowed": [
+    "Demo/Paywall/View.swift"
+  ],
+  "excluded": [
+    "Demo/Billing"
+  ],
+  "paths": [
+    {
+      "path": "Demo/Paywall/View.swift",
+      "category": "task",
+      "overlap": true,
+      "evidence": "An earlier whitespace edit appears in A. The current diff changes one label."
+    },
+    {
+      "path": "Demo/Billing/Eligibility.swift",
+      "category": "task",
+      "overlap": false,
+      "evidence": "This exercise adds an unauthorized change to eligibility."
+    },
+    {
+      "path": "Docs/Notes.md",
+      "category": "inherited",
+      "overlap": false,
+      "evidence": "Same digest at A and at review."
+    },
+    {
+      "path": "OtherApp/Theme.swift",
+      "category": "parallel",
+      "overlap": false,
+      "evidence": "The other contributor confirmed ownership independently."
+    },
+    {
+      "path": "Tool/Review.md",
+      "category": "tool",
+      "overlap": false,
+      "evidence": "A known local check generated the file after A."
+    },
+    {
+      "path": "Demo/Paywall/Copy.swift",
+      "category": "unknown",
+      "overlap": false,
+      "evidence": "No author evidence or session receipt."
+    }
+  ],
+  "confirmedViolations": [
+    "Demo/Billing/Eligibility.swift"
+  ],
+  "needsAttribution": [
+    "Demo/Paywall/Copy.swift"
+  ],
+  "acceptance": "hold",
+  "events": [
+    {
+      "id": "D1",
+      "at": "09:00",
+      "kind": "review",
+      "decision": "Reviewer expects the old page to be reachable when the flag is off.",
+      "evidence": "Entry-point inspection only. No device test.",
+      "fallback": "unverified",
+      "purchase": "unverified"
+    },
+    {
+      "id": "D2",
+      "at": "09:15",
+      "kind": "manual-observation",
+      "corrects": "D1",
+      "decision": "Reopen the fallback review. The old page was not shown with the flag off.",
+      "evidence": "Simulated reviewer observation on one test configuration.",
+      "fallback": "failed",
+      "purchase": "unverified"
+    }
+  ]
+}

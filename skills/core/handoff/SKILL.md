@@ -1,6 +1,6 @@
 ---
 name: handoff
-description: Use at the end of a meaningful work session so another agent or engineer can continue safely.
+description: "Hand off work to another person or session, keeping observed evidence separate from unrun checks. Skip one-line status and commit title requests."
 ---
 
 # Handoff

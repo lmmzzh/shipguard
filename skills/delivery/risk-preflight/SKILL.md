@@ -1,6 +1,6 @@
 ---
 name: risk-preflight
-description: Use before changing high-risk mobile or frontend flows such as launch, auth, permissions, billing, checkout, feature flags, storage, or data capture.
+description: "Before diagnosis or implementation of a sensitive flow, identify invariants and recovery boundaries. Pair with diagnosis for purchase restoration or entitlement failures, identity, permissions, launch, data capture, feature flags and storage."
 ---
 
 # Risk Preflight

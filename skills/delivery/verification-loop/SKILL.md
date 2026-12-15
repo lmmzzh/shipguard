@@ -1,6 +1,6 @@
 ---
 name: verification-loop
-description: Use after code changes to separate what was verified, what was not verified, and what still needs regression coverage.
+description: "Plan or perform a dedicated verification pass on implemented behavior, fixes and integrations. A trivial local edit needs only its focused check. Skip summaries of existing results."
 ---
 
 # Verification Loop
