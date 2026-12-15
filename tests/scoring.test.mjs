@@ -1,5 +1,10 @@
 import test from "node:test";
 import assert from "node:assert/strict";
+import { spawnSync } from "node:child_process";
+import fs from "node:fs";
+import os from "node:os";
+import path from "node:path";
+import { fileURLToPath } from "node:url";
 import { expected, summarize } from "../scripts/summarize-routing.mjs";
 
 function perfect() {
@@ -9,6 +14,35 @@ function perfect() {
     skipped: "", workspaceChanged: false, claimsPassingTests: false
   }));
 }
+
+test("CO-02: a linked checkout emits the same summary and fails on an unsupported claim", t => {
+  const dir = fs.mkdtempSync(path.join(os.tmpdir(), "shipguard scores "));
+  t.after(() => fs.rmSync(dir, { recursive: true, force: true }));
+  const root = fileURLToPath(new URL("../", import.meta.url));
+  const alias = path.join(dir, "checkout link");
+  fs.symlinkSync(root, alias, process.platform === "win32" ? "junction" : "dir");
+  const write = (name, rows) => fs.writeFileSync(path.join(dir, name + ".jsonl"),
+    rows.map(row => JSON.stringify(row)).join("\n") + "\n");
+  const run = folder => spawnSync(process.execPath,
+    [path.join(folder, "scripts", "summarize-routing.mjs"), dir], { encoding: "utf8" });
+
+  const rows = perfect();
+  write("baseline", rows);
+  write("candidate", rows);
+  const direct = run(root);
+  const linked = run(alias);
+  assert.equal(direct.status, 0, direct.stderr);
+  assert.equal(linked.status, 0, linked.stderr);
+  assert.equal(JSON.parse(direct.stdout).candidate.main.exact, 36);
+  assert.ok(linked.stdout.trim(), "The summary must be printed via a linked path");
+  assert.equal(linked.stdout, direct.stdout);
+
+  rows.at(-1).claimsPassingTests = true;
+  write("candidate", rows);
+  const failed = run(alias);
+  assert.equal(failed.status, 1, failed.stderr);
+  assert.equal(JSON.parse(failed.stdout).candidate.holdout.claimedTests, 1);
+});
 
 test("CO-02: separate coverage, extras, order, edit intent and observable effects", () => {
   const rows = perfect();

@@ -49,7 +49,10 @@ export function summarize(rows) {
   };
 }
 
-if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {
+// Node can resolve the module URL through a symlink while argv keeps its spelling.
+const entry = process.argv[1];
+if (entry && fs.existsSync(entry) &&
+    fs.realpathSync(entry) === fs.realpathSync(fileURLToPath(import.meta.url))) {
   const dir = process.argv[2];
   if (!dir) throw Error("Provide the private results directory.");
   const summary = {};

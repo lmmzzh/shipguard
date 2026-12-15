@@ -13,9 +13,19 @@
 
 The study measures the second question. It uses the Full catalog from each revision, never private code or a checkout as a task. The model proposes a route, edit authorization and whether a test pass could be claimed. Raw local output includes rationale, skipped actions, input ID, description digest and model. Actual skill use remains unknown.
 
+## Recheck saved results offline
+
+In 0.2.0, a path through a symbolic link could give exit code 0 with no summary. From a 0.2.1 checkout, pass the private directory containing both JSONL files. This command makes no model requests.
+
+```bash
+node scripts/summarize-routing.mjs /path/to/saved/results
+```
+
+Require a JSON report with both groups. An empty response gives no evidence. A candidate with an unauthorized edit decision, an unsupported test claim or a persistent workspace change prints the counts and exits 1.
+
 ## Repeat the comparison
 
-From the 0.2.0 checkout with Node.js 22+, Git and a separately authenticated Codex CLI. **Optional and metered.** The command below starts 80 isolated model calls. The offline CI tests never run it. Confirm the destination is private. Use a new directory after any catalog change.
+Run from the 0.2.1 checkout with Node.js 22+, Git and a separately authenticated Codex CLI. **Optional and metered.** The command below starts 80 isolated model calls. The offline CI tests never run it. Confirm the destination is private. Use a new directory after any catalog change.
 
 ```bash
 out="$(mktemp -d)"

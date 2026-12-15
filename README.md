@@ -1,6 +1,6 @@
 # ShipGuard
 
-[简体中文](README.zh-CN.md) · [v0.2.0](https://github.com/lmmzzh/shipguard/releases/tag/v0.2.0) · [First session](docs/quick-start.md) · [All packs](docs/skill-index.md) · [Changes](CHANGELOG.md)
+[简体中文](README.zh-CN.md) · [v0.2.1](https://github.com/lmmzzh/shipguard/releases/tag/v0.2.1) · [First session](docs/quick-start.md) · [All packs](docs/skill-index.md) · [Changes](CHANGELOG.md)
 
 Give a coding agent a clear boundary for mobile and frontend work, then review what actually changed.
 
@@ -16,7 +16,7 @@ Give a coding agent a clear boundary for mobile and frontend work, then review w
 
 ## Try Core
 
-Download `shipguard-core-v0.2.0.zip` from the [release](https://github.com/lmmzzh/shipguard/releases/tag/v0.2.0) or use this checkout. The ZIP contains a flat `skills/` directory, its source manifest and license. The paths below refer to the full source tree.
+Download `shipguard-core-v0.2.1.zip` from the [release](https://github.com/lmmzzh/shipguard/releases/tag/v0.2.1) or use this checkout. The ZIP contains a flat `skills/` directory, its source manifest and license. The paths below refer to the full source tree.
 
 Copy the selected folders into a test project's `.agents/skills/`, one directory per skill. Skip existing copies. Start a fresh session and try the request above. For the first step expect a read-only assessment. A simple title request needs no workflow.
 

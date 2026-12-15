@@ -1,6 +1,6 @@
 # ShipGuard
 
-[English](README.md) · [v0.2.0](https://github.com/lmmzzh/shipguard/releases/tag/v0.2.0) · [首次使用](docs/quick-start.zh-CN.md) · [技能包](docs/skill-index.zh-CN.md) · [更新记录](CHANGELOG.md)
+[English](README.md) · [v0.2.1](https://github.com/lmmzzh/shipguard/releases/tag/v0.2.1) · [首次使用](docs/quick-start.zh-CN.md) · [技能包](docs/skill-index.zh-CN.md) · [更新记录](CHANGELOG.md)
 
 给移动端与前端开发代理明确的修改边界，再核对本次实际变化。
 
@@ -16,7 +16,7 @@
 
 ## 从 Core 开始
 
-可从[发布页](https://github.com/lmmzzh/shipguard/releases/tag/v0.2.0)下载 `shipguard-core-v0.2.0.zip`，也可使用当前源码。压缩包中的 `skills/` 已将成员平铺，另附来源清单和许可。下表路径对应完整源码。
+可从[发布页](https://github.com/lmmzzh/shipguard/releases/tag/v0.2.1)下载 `shipguard-core-v0.2.1.zip`，也可使用当前源码。压缩包中的 `skills/` 已将成员平铺，另附来源清单和许可。下表路径对应完整源码。
 
 将所选目录复制到测试项目的 `.agents/skills/`，每项保留完整技能目录，遇到已存在的同名项先跳过。新开会话输入上面的需求。第一步应只读分析，简单提交标题可直接回答。
 

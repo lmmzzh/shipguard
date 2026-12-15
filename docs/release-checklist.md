@@ -4,7 +4,7 @@ ShipGuard is a folder-based skill library. Use a clean checkout. Never direct re
 
 ## Before the tag
 
-1. Compare [the five manifests](../packs/) with the proposed release. Core has eight skills and Full has thirteen in 0.2.0. The prior [0.1.0](https://github.com/lmmzzh/shipguard/releases/tag/v0.1.0) distributed five and ten respectively.
+1. Compare [the five manifests](../packs/) with the proposed release. Core has eight skills and Full has thirteen in 0.2.1. The prior [0.1.0](https://github.com/lmmzzh/shipguard/releases/tag/v0.1.0) distributed five and ten respectively.
 2. Run the offline commands below. When changing a pack, regenerate the marked sections with `node scripts/check-packs.mjs --write` and review the diff in both languages.
 3. Install only Core in an empty project. Test a missing specialist, an explicit title request, a read-only diagnosis, a scoped edit, an uncertain diff and a handoff. Repeat with the chosen specialist. Record actual discovery and observable evidence separately.
 4. Read [compatibility](compatibility.md). Check the optional Kit localization duplicate. Keep existing edits, explain the three new folders and test a rollback using the saved copy.
