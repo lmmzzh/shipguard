@@ -2,7 +2,9 @@
 
 [English](README.md) · [v0.2.1](https://github.com/lmmzzh/shipguard/releases/tag/v0.2.1) · [首次使用](docs/quick-start.zh-CN.md) · [技能包](docs/skill-index.zh-CN.md) · [更新记录](CHANGELOG.md)
 
-给移动端与前端开发代理明确的修改边界，再核对本次实际变化。
+**先定范围，再查改动。** 给移动端与前端开发代理明确的修改边界，再核对本次实际变化。
+
+[![订阅页标题已更新，购买和恢复购买还需要在设备上验证。](assets/shipguard-zh.gif)](examples/sub-01.zh-CN.md)
 
 > 替换订阅页展示，保持支付、恢复购买和资格判断不变。只分析，暂不实施。
 

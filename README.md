@@ -2,7 +2,9 @@
 
 [简体中文](README.zh-CN.md) · [v0.2.1](https://github.com/lmmzzh/shipguard/releases/tag/v0.2.1) · [First session](docs/quick-start.md) · [All packs](docs/skill-index.md) · [Changes](CHANGELOG.md)
 
-Give a coding agent a clear boundary for mobile and frontend work, then review what actually changed.
+**Set the scope. Check the diff.** Give a coding agent a clear boundary for mobile and frontend work, then review what actually changed.
+
+[![The paywall title changed. Purchase and restore still need device tests.](assets/shipguard.gif)](examples/sub-01.md)
 
 > Replace the subscription view. Preserve purchase, restore and eligibility. Analyze first.
 
